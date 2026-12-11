@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Customer Portal - LineWave Internet</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="accent-bar"></div>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a class="site-logo" href="/">
+                <img src="/images/uplink-seal.svg" alt="">
+                LineWave
+            </a>
+            <nav class="topbar-nav">
+                <span class="user-label"><%= user.account %></span>
+                <a href="/logout">Logout</a>
+            </nav>
+        </div>
+    </header>
+    <nav class="page-nav">
+        <div class="page-nav-inner">
+            <a class="active" href="/support">Overview</a>
+            <a href="#">Plan Details</a>
+            <a href="#">Network Status</a>
+            <a href="#">Billing</a>
+        </div>
+    </nav>
+    <main class="page">
+        <section class="profile-card">
+            <h2><%= user.account %></h2>
+            <div class="profile-grid">
+                <div>
+                    <span class="profile-label">Plan</span>
+                    <span class="profile-value">Fiber 1G</span>
+                </div>
+                <div>
+                    <span class="profile-label">Service status</span>
+                    <span class="profile-value"><span class="badge active">Online</span></span>
+                </div>
+                <div>
+                    <span class="profile-label">Router</span>
+                    <span class="profile-value">LineWave LX-2200</span>
+                </div>
+                <div>
+                    <span class="profile-label">Last bill</span>
+                    <span class="profile-value">Paid</span>
+                </div>
+            </div>
+            <p style="margin-top: 14px;">Manage your LineWave service profile and open a network-care case for outages, slow connections, routing problems, or router configuration questions.</p>
+        </section>
+        <% if (error) { %>
+        <div class="error-msg"><%= error %></div>
+        <% } %>
+        <form class="panel" method="post" action="/tickets">
+            <h2>Open a network-care case</h2>
+            <div class="field">
+                <label>Subject</label>
+                <input name="subject" placeholder="e.g. Slow speeds after router reboot" required>
+            </div>
+            <div class="support-grid">
+                <div class="field support-message">
+                    <label>What is happening?</label>
+                    <textarea name="message" rows="8" placeholder="Describe symptoms, when they started, affected devices, and any troubleshooting already tried." required></textarea>
+                </div>
+                <aside class="ticket-options">
+                    <div class="field">
+                        <label>Issue type</label>
+                        <select name="issueType">
+                            <option>Outage</option>
+                            <option>Slow connection</option>
+                            <option>Routing problem</option>
+                            <option>Router configuration</option>
+                            <option>Billing or account</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label>Affected service</label>
+                        <select name="affectedService">
+                            <option>Home fiber</option>
+                            <option>Business fiber</option>
+                            <option>Fixed wireless</option>
+                            <option>Static IP / routing</option>
+                            <option>Wi-Fi router</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label>Priority</label>
+                        <select name="priority">
+                            <option>Normal</option>
+                            <option>High - business impact</option>
+                            <option>Emergency - no connectivity</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label>Router model</label>
+                        <input name="routerModel" placeholder="LineWave LX-2200">
+                    </div>
+                    <div class="field">
+                        <label>Service address or ID</label>
+                        <input name="serviceAddress" placeholder="LW-2048 or street address">
+                    </div>
+                    <div class="field">
+                        <label>Preferred contact</label>
+                        <select name="contactMethod">
+                            <option>Portal reply</option>
+                            <option>Email</option>
+                            <option>Phone</option>
+                        </select>
+                    </div>
+                </aside>
+            </div>
+            <button class="btn-primary" type="submit">Submit network-care case</button>
+        </form>
+        <section class="panel">
+            <h2>Open cases</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Subject</th>
+                        <th>Issue type</th>
+                        <th>Service</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% tickets.forEach(ticket => { %>
+                    <tr>
+                        <td><a href="/tickets/<%= ticket.id %>">#<%= ticket.id %></a></td>
+                        <td><%= ticket.subject %></td>
+                        <td><%= ticket.issueType %></td>
+                        <td><%= ticket.affectedService %></td>
+                        <td><span class="badge review"><%= ticket.status %></span></td>
+                    </tr>
+                    <% }) %>
+                </tbody>
+            </table>
+        </section>
+    </main>
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <p>LineWave Internet Customer Portal</p>
+        </div>
+    </footer>
+</body>
+</html>

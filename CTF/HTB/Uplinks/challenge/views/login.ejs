@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Login - LineWave Internet</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="accent-bar"></div>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a class="site-logo" href="/">
+                <img src="/images/uplink-seal.svg" alt="">
+                LineWave
+            </a>
+            <nav class="topbar-nav">
+                <a href="/register">Create login</a>
+            </nav>
+        </div>
+    </header>
+    <main class="auth-container">
+        <form class="auth-card" method="post" action="/login">
+            <div class="auth-seal">
+                <img src="/images/uplink-seal.svg" alt="">
+            </div>
+            <h1>Customer login</h1>
+            <p class="auth-sub">View your service profile, open network-care cases, and read agent replies.</p>
+            <% if (error) { %>
+            <div class="error-msg"><%= error %></div>
+            <% } %>
+            <div class="field">
+                <label>Username</label>
+                <input name="username" required>
+            </div>
+            <div class="field">
+                <label>Password</label>
+                <input name="password" type="password" required>
+            </div>
+            <button class="btn-primary" type="submit">Login</button>
+            <p class="auth-link">Need an account? <a href="/register">Register</a></p>
+        </form>
+    </main>
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <p>LineWave Internet Customer Portal</p>
+        </div>
+    </footer>
+</body>
+</html>

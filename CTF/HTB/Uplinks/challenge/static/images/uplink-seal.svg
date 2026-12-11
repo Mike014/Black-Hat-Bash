@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <circle cx="100" cy="100" r="96" fill="none" stroke="#1a3040" stroke-width="4"/>
+  <circle cx="100" cy="100" r="88" fill="none" stroke="#78909c" stroke-width="1.5"/>
+  <circle cx="100" cy="100" r="76" fill="none" stroke="#78909c" stroke-width="1.5"/>
+  <path d="M 100 12 A 88 88 0 1 1 99.99 12" fill="none" id="topArc"/>
+  <path d="M 100 188 A 88 88 0 1 1 99.99 188" fill="none" id="bottomArc"/>
+  <text font-family="Arial, Helvetica, sans-serif" font-size="8.5" font-weight="700" fill="#1a3040" letter-spacing="2.5">
+    <textPath href="#topArc" startOffset="50%" text-anchor="middle">FEDERAL TELECOMMUNICATIONS</textPath>
+  </text>
+  <text font-family="Arial, Helvetica, sans-serif" font-size="8.5" font-weight="700" fill="#1a3040" letter-spacing="2.5">
+    <textPath href="#bottomArc" startOffset="50%" text-anchor="middle">COORDINATION DESK</textPath>
+  </text>
+  <line x1="100" y1="58" x2="100" y2="120" stroke="#1a3040" stroke-width="5" stroke-linecap="round"/>
+  <line x1="100" y1="120" x2="82" y2="138" stroke="#1a3040" stroke-width="3" stroke-linecap="round"/>
+  <line x1="100" y1="120" x2="118" y2="138" stroke="#1a3040" stroke-width="3" stroke-linecap="round"/>
+  <line x1="100" y1="105" x2="78" y2="118" stroke="#1a3040" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="100" y1="105" x2="122" y2="118" stroke="#1a3040" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M 75 55 A 35 35 0 0 1 100 45" fill="none" stroke="#00695c" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M 125 55 A 35 35 0 0 0 100 45" fill="none" stroke="#00695c" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M 65 65 A 50 50 0 0 1 100 35" fill="none" stroke="#78909c" stroke-width="2" stroke-linecap="round"/>
+  <path d="M 135 65 A 50 50 0 0 0 100 35" fill="none" stroke="#78909c" stroke-width="2" stroke-linecap="round"/>
+  <path d="M 55 75 A 65 65 0 0 1 100 25" fill="none" stroke="#00695c" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/>
+  <path d="M 145 75 A 65 65 0 0 0 100 25" fill="none" stroke="#00695c" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/>
+  <circle cx="82" cy="138" r="3.5" fill="#00695c"/>
+  <circle cx="118" cy="138" r="3.5" fill="#00695c"/>
+  <circle cx="78" cy="118" r="3" fill="#78909c"/>
+  <circle cx="122" cy="118" r="3" fill="#78909c"/>
+  <circle cx="100" cy="145" r="4" fill="#1a3040"/>
+  <line x1="82" y1="138" x2="100" y2="145" stroke="#1a3040" stroke-width="1.5"/>
+  <line x1="118" y1="138" x2="100" y2="145" stroke="#1a3040" stroke-width="1.5"/>
+</svg>

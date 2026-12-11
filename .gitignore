@@ -158,3 +158,20 @@ cython_debug/
 #  and can be added to the global gitignore or merged into this file.  For a more nuclear
 #  option (not recommended) you can uncomment the following to ignore the entire idea folder.
 #.idea/
+# CTF artifacts (downloaded/generated, not needed in repo)
+# Downloaded challenge archives
+*.zip
+
+# Session/credential junk
+CTF/**/cookies.txt
+CTF/**/cj_*.txt
+
+# Tool output / logs (regenerable)
+CTF/**/interactsh.log
+CTF/**/interactsh_hits.txt
+CTF/**/dirsearch_results.txt
+CTF/**/nikto_results.txt
+CTF/**/nuclei_results.txt
+
+# Captured flags
+CTF/**/flag.txt

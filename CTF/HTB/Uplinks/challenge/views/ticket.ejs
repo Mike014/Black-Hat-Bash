@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Case #<%= ticket.id %> - LineWave Internet</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="accent-bar"></div>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a class="site-logo" href="/">
+                <img src="/images/uplink-seal.svg" alt="">
+                LineWave
+            </a>
+            <nav class="topbar-nav">
+                <span class="user-label"><%= user.account %></span>
+                <a href="/support">Portal</a>
+                <a href="/logout">Logout</a>
+            </nav>
+        </div>
+    </header>
+    <main class="page">
+        <section class="profile-card">
+            <h2>#<%= ticket.id %> - <%= ticket.subject %></h2>
+            <div class="ticket-meta">
+                <div class="ticket-meta-item">
+                    <span class="ticket-meta-label">Issue type</span>
+                    <%= ticket.issueType %>
+                </div>
+                <div class="ticket-meta-item">
+                    <span class="ticket-meta-label">Affected service</span>
+                    <%= ticket.affectedService %>
+                </div>
+                <div class="ticket-meta-item">
+                    <span class="ticket-meta-label">Priority</span>
+                    <%= ticket.priority %>
+                </div>
+                <div class="ticket-meta-item">
+                    <span class="ticket-meta-label">Router</span>
+                    <%= ticket.routerModel %>
+                </div>
+                <div class="ticket-meta-item">
+                    <span class="ticket-meta-label">Account</span>
+                    <%= ticket.account %>
+                </div>
+                <div class="ticket-meta-item">
+                    <span class="ticket-meta-label">Agent review</span>
+                    <span class="badge <%= ticket.reviewed ? 'resolved' : 'pending' %>"><%= ticket.reviewed ? 'Complete' : 'Pending' %></span>
+                </div>
+            </div>
+        </section>
+        <section class="panel">
+            <div class="messages-header">
+                <h2>Messages</h2>
+                <span class="message-count"><%= ticket.messages.length %> message<%= ticket.messages.length !== 1 ? 's' : '' %></span>
+            </div>
+            <div id="messages">
+                <% ticket.messages.forEach(message => { %>
+                <article class="message">
+                    <strong><%= message.author %></strong>
+                    <div><%- message.body %></div>
+                </article>
+                <% }) %>
+            </div>
+        </section>
+    </main>
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <p>LineWave Internet Customer Portal</p>
+        </div>
+    </footer>
+</body>
+</html>

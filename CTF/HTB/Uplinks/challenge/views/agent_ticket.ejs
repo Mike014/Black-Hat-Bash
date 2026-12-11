@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Agent Ticket #<%= ticket.id %> - LineWave</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="accent-bar"></div>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a class="site-logo" href="/">
+                <img src="/images/uplink-seal.svg" alt="">
+                LineWave Agent
+            </a>
+            <nav class="topbar-nav">
+                <span class="user-label">network.care.agent</span>
+            </nav>
+        </div>
+    </header>
+    <main class="page">
+        <section class="profile-card">
+            <h2>#<%= ticket.id %> - <%= ticket.subject %></h2>
+            <p>Internal network-care review for <%= ticket.account %>.</p>
+            <div class="ticket-meta">
+                <div class="ticket-meta-item">
+                    <span class="ticket-meta-label">Issue type</span>
+                    <%= ticket.issueType %>
+                </div>
+                <div class="ticket-meta-item">
+                    <span class="ticket-meta-label">Affected service</span>
+                    <%= ticket.affectedService %>
+                </div>
+                <div class="ticket-meta-item">
+                    <span class="ticket-meta-label">Priority</span>
+                    <%= ticket.priority %>
+                </div>
+                <div class="ticket-meta-item">
+                    <span class="ticket-meta-label">Contact</span>
+                    <%= ticket.contactMethod %>
+                </div>
+            </div>
+        </section>
+        <section id="app" class="panel">
+            <% ticket.messages.forEach(message => { %>
+            <article class="message">
+                <strong><%= message.author %></strong>
+                <div><%- message.body %></div>
+            </article>
+            <% }) %>
+        </section>
+    </main>
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <p>LineWave Internet Network Care</p>
+        </div>
+    </footer>
+<script type="module">
+import { createApp } from "/vendor/vue.esm-browser.prod.js";
+createApp({
+    data() {
+        return { ticketStatus: "<%= ticket.status %>" };
+    },
+    methods: {
+        markReviewed() {
+            this.ticketStatus = "Reviewed";
+        }
+    }
+}).mount("#app");
+</script>
+</body>
+</html>

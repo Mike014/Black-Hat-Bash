@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Register - LineWave Internet</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="accent-bar"></div>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a class="site-logo" href="/">
+                <img src="/images/uplink-seal.svg" alt="">
+                LineWave
+            </a>
+            <nav class="topbar-nav">
+                <a href="/login">Login</a>
+            </nav>
+        </div>
+    </header>
+    <main class="auth-container">
+        <form class="auth-card" method="post" action="/register">
+            <div class="auth-seal">
+                <img src="/images/uplink-seal.svg" alt="">
+            </div>
+            <h1>Customer login</h1>
+            <p class="auth-sub">Create access for your ISP service dashboard and network-care cases.</p>
+            <% if (error) { %>
+            <div class="error-msg"><%= error %></div>
+            <% } %>
+            <div class="field">
+                <label>Username</label>
+                <input name="username" required>
+            </div>
+            <div class="field">
+                <label>Password</label>
+                <input name="password" type="password" required>
+            </div>
+            <div class="field">
+                <label>Customer or business name</label>
+                <input name="account" placeholder="e.g. Pine Street Cafe" required>
+            </div>
+            <button class="btn-primary" type="submit">Register</button>
+            <p class="auth-link">Already have an account? <a href="/login">Sign in</a></p>
+        </form>
+    </main>
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <p>LineWave Internet Customer Portal</p>
+        </div>
+    </footer>
+</body>
+</html>
