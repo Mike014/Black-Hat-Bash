@@ -175,3 +175,10 @@ CTF/**/nuclei_results.txt
 
 # Captured flags
 CTF/**/flag.txt
+
+# macOS archive cruft
+__MACOSX/
+.DS_Store
+
+# Large raw challenge dumps (re-downloadable)
+CTF/**/*.bin
